@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  f1-nzb-scraper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: f1-nzb-scraper
+
+    # Environment variables from .env file
+    env_file:
+      - .env
+
+    # Volume mounts
+    volumes:
+      # Persist processed items data
+      - ./data:/app/data
+      # Persist logs
+      - ./logs:/app/logs
+      # Mount .env file if not using env_file
+      # - ./.env:/app/.env:ro
+
+    # Restart policy
+    restart: unless-stopped
+
+    # Network configuration
+    # If Sonarr/NZBGet are in the same Docker network, uncomment and configure:
+    # networks:
+    #   - media
+
+    # Resource limits (optional but recommended)
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 5m
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+# If using a custom network with other services (Sonarr, NZBGet)
+# Uncomment and configure as needed:
+# networks:
+#   media:
+#     external: true

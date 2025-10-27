@@ -1,0 +1,67 @@
+{
+  "main": "formula1_post_processor.py",
+  "name": "Formula1PostProcessor",
+  "homepage": "https://github.com/your-username/formula1-post-processor",
+  "kind": "POST-PROCESSING",
+  "displayName": "Formula1 Post Processor",
+  "version": "1.0.0",
+  "nzbgetMinVersion": "24",
+  "author": "Your Name",
+  "license": "MIT",
+  "about": "Automatic post-processing for Formula1 content with Sonarr integration",
+  "queueEvents": "",
+  "taskTime": "",
+  "requirements": [
+    "This script requires Python 3.8+ to be installed on your system.",
+    "Required Python packages: requests"
+  ],
+  "description": [
+    "This script automatically processes downloaded Formula1 content,",
+    "renames files with proper season/episode tags, and moves them to",
+    "the correct Sonarr library location."
+  ],
+  "options": [
+    {
+      "name": "SonarrUrl",
+      "displayName": "Sonarr URL",
+      "value": "http://localhost:8989",
+      "description": ["URL of your Sonarr instance"],
+      "select": []
+    },
+    {
+      "name": "SonarrApiKey",
+      "displayName": "Sonarr API Key",
+      "value": "",
+      "description": ["API key for Sonarr authentication"],
+      "select": []
+    },
+    {
+      "name": "VideoExtensions",
+      "displayName": "Video Extensions",
+      "value": ".mkv,.mp4,.avi,.mov,.wmv,.flv,.webm",
+      "description": ["Comma-separated list of video file extensions to process"],
+      "select": []
+    }
+  ],
+  "commands": [
+    {
+      "name": "TestConnection",
+      "action": "test_sonarr_connection",
+      "displayName": "Test Sonarr Connection",
+      "description": ["Test connection to Sonarr API"]
+    },
+    {
+      "name": "TestSonarrFolder",
+      "action": "test_sonarr_folder",
+      "displayName": "Test Sonarr Folder",
+      "description": ["Connects to Sonarr API and gets Series 5 folder"]
+    }
+  ],
+  "sections": [
+    {
+      "name": "Sonarr",
+      "prefix": "Sonarr",
+      "multi": false
+    }
+  ]
+}

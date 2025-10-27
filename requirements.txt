@@ -1,0 +1,15 @@
+# Core dependencies
+pyarr==5.2.0
+openai>=1.30.0
+requests==2.31.0
+python-dotenv==1.0.1
+
+# Scheduling
+schedule==1.2.0
+
+# Logging (part of stdlib, but included for clarity)
+# logging - built-in
+
+# Development dependencies
+setuptools==69.0.3
+wheel==0.42.0

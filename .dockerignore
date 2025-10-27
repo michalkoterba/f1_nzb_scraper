@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Environment and secrets
+.env
+.env.*
+
+# Data and logs (will be mounted as volumes)
+data/
+logs/
+
+# Tests
+tests/
+*.json
+
+# Documentation
+docs/
+*.md
+LICENSE
+
+# Docker
+docker-compose.yaml
+Dockerfile
+.dockerignore
+
+# Other
+postprocess/

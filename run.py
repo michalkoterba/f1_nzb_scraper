@@ -12,7 +12,7 @@ src_path = project_root / "src"
 sys.path.insert(0, str(src_path))
 
 # Now import and run the main application
-from f1_nzb_scraper.main import main
+from f1_nzb_scraper.main import mainpreapare
 
 if __name__ == "__main__":
     main()

@@ -1,5 +1,5 @@
 # Multi-stage build for Formula 1 NZB Scraper
-FROM python:3.11-slim as builder
+FROM python:3.11-slim AS builder
 
 # Set working directory
 WORKDIR /app
@@ -24,7 +24,8 @@ WORKDIR /app
 # Copy Python dependencies from builder
 COPY --from=builder /root/.local /root/.local
 
-# Copy application code
+# Copy application code and requirements
+COPY requirements.txt .
 COPY src/ ./src/
 COPY setup.py .
 

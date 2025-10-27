@@ -31,25 +31,28 @@ An intelligent, automated NZB scraper for Formula 1 content that integrates with
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/f1-nzb-scraper.git
+git clone https://github.com/michalkoterba/f1-nzb-scraper.git
 cd f1-nzb-scraper
 
-# Copy and configure environment file
+# IMPORTANT: Create .env in project root (same directory as docker-compose.yaml)
 cp config/.env.example .env
 # Edit .env with your configuration
 
 # Build and run with Docker Compose
+docker-compose build
 docker-compose up -d
 
 # View logs
 docker-compose logs -f
 ```
 
+**Note**: See [DOCKER_SETUP.md](../DOCKER_SETUP.md) for detailed Docker setup instructions and .env file placement.
+
 #### Option 2: Manual Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/f1-nzb-scraper.git
+git clone https://github.com/michalkoterba/f1-nzb-scraper.git
 cd f1-nzb-scraper
 
 # Create virtual environment
@@ -153,6 +156,7 @@ Formula1-NZB-Scraper/
 
 ## Documentation
 
+- **[DOCKER_SETUP.md](../DOCKER_SETUP.md)**: Quick Docker setup guide and .env file placement
 - **[SETUP.md](SETUP.md)**: Detailed setup instructions
 - **[NZBGET_POSTPROCESSING.md](NZBGET_POSTPROCESSING.md)**: NZBGet post-processing script configuration
 - **[DEPLOYMENT.md](DEPLOYMENT.md)**: Deployment guide for Ubuntu server

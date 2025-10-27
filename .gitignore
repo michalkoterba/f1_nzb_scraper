@@ -60,3 +60,4 @@ Thumbs.db
 # test*.json
 # test*.txt
 /tests/
+/Claude.md

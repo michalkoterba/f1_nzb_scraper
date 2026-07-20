@@ -5,7 +5,7 @@ An intelligent, automated NZB scraper for Formula 1 content that integrates with
 ## Features
 
 - **Automated Scraping**: Continuously monitors RSS feeds for new Formula 1 releases
-- **AI-Powered Matching**: Uses DeepSeek LLM to intelligently match releases to episodes
+- **AI-Powered Matching**: Uses OpenRouter LLM to intelligently match releases to episodes
 - **Sonarr Integration**: Queries monitored episodes without files
 - **NZBGet Integration**: Automatically uploads matched NZBs with proper metadata
 - **Post-Processing**: Automated file renaming, moving to Sonarr library, and rescan triggering
@@ -23,7 +23,7 @@ An intelligent, automated NZB scraper for Formula 1 content that integrates with
 - Sonarr instance with API access
 - NZBGet instance with XMLRPC access
 - NZBFinder account with API token
-- DeepSeek API key
+- OpenRouter API key
 
 ### Installation
 
@@ -80,8 +80,8 @@ All configuration is done via environment variables in the `.env` file.
 ### Required Configuration
 
 ```env
-# DeepSeek API
-DEEPSEEK_API_KEY=sk-your-api-key-here
+# OpenRouter API
+OPENROUTER_API_KEY=sk-or-your-api-key-here
 
 # Sonarr
 SONARR_URL=http://192.168.1.100:8989
@@ -121,7 +121,7 @@ See `config/.env.example` for all available options.
 3. **Formula1 Filtering**: Filters items to only Formula 1 content
 4. **Duplicate Check**: Skips items that have already been processed
 5. **Sonarr Query**: Gets list of monitored episodes without files
-6. **AI Matching**: Uses DeepSeek AI to match the release to an episode
+6. **AI Matching**: Uses OpenRouter LLM to match the release to an episode
 7. **Upload**: If matched, uploads to NZBGet with episode metadata
 8. **Storage**: Records the processing result for future reference
 9. **Post-Processing**: After download, NZBGet script renames, moves file to Sonarr library, and triggers rescan
@@ -196,7 +196,7 @@ Logs are written to both console (stdout) and file (`logs/f1_nzb_scraper.log`).
 - Check logs for HTTP errors
 
 ### AI not matching episodes
-- Verify DeepSeek API key is valid
+- Verify OpenRouter API key is valid
 - Check API balance/quota
 - Review episode titles in Sonarr
 
@@ -221,7 +221,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## Acknowledgments
 
 - **pyarr**: For the excellent Sonarr API client
-- **DeepSeek**: For providing AI-powered matching capabilities
+- **OpenRouter**: For providing AI-powered matching capabilities
 - **NZBFinder**: For reliable NZB indexing
 
 ## Support

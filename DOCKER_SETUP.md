@@ -46,8 +46,8 @@ f1-nzb-scraper/
 Edit `.env` with your actual values:
 
 ```env
-# DeepSeek API
-DEEPSEEK_API_KEY=sk-your-actual-api-key-here
+# OpenRouter API
+OPENROUTER_API_KEY=sk-or-your-actual-api-key-here
 
 # Sonarr
 SONARR_URL=http://192.168.1.100:8989

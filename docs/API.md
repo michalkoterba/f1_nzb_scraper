@@ -24,9 +24,9 @@ Central configuration class that loads all settings from environment variables.
 
 | Attribute | Type | Description | Default |
 |-----------|------|-------------|---------|
-| `DEEPSEEK_API_KEY` | `str` | DeepSeek API key | Required |
-| `DEEPSEEK_BASE_URL` | `str` | DeepSeek API base URL | `https://api.deepseek.com` |
-| `DEEPSEEK_MODEL` | `str` | Model name | `deepseek-chat` |
+| `OPENROUTER_API_KEY` | `str` | OpenRouter API key | Required |
+| `OPENROUTER_BASE_URL` | `str` | OpenRouter API base URL | `https://openrouter.ai/api/v1` |
+| `OPENROUTER_MODEL` | `str` | Model name | `deepseek/deepseek-v4-flash` |
 | `SONARR_URL` | `str` | Sonarr instance URL | Required |
 | `SONARR_API_KEY` | `str` | Sonarr API key | Required |
 | `SONARR_SERIES_ID` | `int` | Formula 1 series ID | `5` |
@@ -188,19 +188,19 @@ Filters RSS items to only Formula 1 content.
 
 ## Matchers
 
-### Module: `f1_nzb_scraper.matchers.deepseek_matcher`
+### Module: `f1_nzb_scraper.matchers.llm_matcher`
 
-#### Class: `DeepSeekMatcher`
+#### Class: `LLMMatcher`
 
-AI-powered episode matcher using DeepSeek LLM.
+AI-powered episode matcher using OpenRouter LLM.
 
 **Constructor:**
 ```python
-DeepSeekMatcher(api_key: str = None, base_url: str = None, model: str = None)
+LLMMatcher(api_key: str = None, base_url: str = None, model: str = None)
 ```
 
 **Parameters:**
-- `api_key` (`str`): DeepSeek API key (uses Config if None)
+- `api_key` (`str`): OpenRouter API key (uses Config if None)
 - `base_url` (`str`): API base URL (uses Config if None)
 - `model` (`str`): Model name (uses Config if None)
 
@@ -219,9 +219,9 @@ Matches a filename to an episode using AI.
 
 **Example:**
 ```python
-from f1_nzb_scraper.matchers.deepseek_matcher import DeepSeekMatcher
+from f1_nzb_scraper.matchers.llm_matcher import LLMMatcher
 
-matcher = DeepSeekMatcher()
+matcher = LLMMatcher()
 match = matcher.match_episode(
     "Formula1.2025.R01.Bahrain.Race.1080p",
     episodes
@@ -231,7 +231,7 @@ if match.is_valid:
     print(f"Matched to S{match.season_number}E{match.episode_number}")
 ```
 
-#### Function: `match_episode_with_deepseek(filename: str, episodes: List[SonarrEpisode], api_key: str = None) -> EpisodeMatch`
+#### Function: `match_episode_with_llm(filename: str, episodes: List[SonarrEpisode], api_key: str = None) -> EpisodeMatch`
 
 Convenience function for episode matching.
 

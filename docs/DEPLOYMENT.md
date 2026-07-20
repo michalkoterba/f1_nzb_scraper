@@ -186,8 +186,8 @@ nano .env
 Fill in your configuration:
 
 ```env
-# DeepSeek API
-DEEPSEEK_API_KEY=sk-your-api-key-here
+# OpenRouter API
+OPENROUTER_API_KEY=sk-or-your-api-key-here
 
 # Sonarr
 SONARR_URL=http://192.168.1.100:8989
@@ -414,10 +414,10 @@ chmod 600 .env
 
 ```bash
 # Test from container
-docker compose exec f1-nzb-scraper ping -c 3 api.deepseek.com
+docker compose exec f1-nzb-scraper ping -c 3 openrouter.ai
 
 # Check DNS
-docker compose exec f1-nzb-scraper nslookup api.deepseek.com
+docker compose exec f1-nzb-scraper nslookup openrouter.ai
 ```
 
 ### High Memory Usage
@@ -499,8 +499,8 @@ For production environments, consider using Docker secrets:
 ```yaml
 # docker-compose.yaml
 secrets:
-  deepseek_key:
-    file: ./secrets/deepseek_key.txt
+  openrouter_key:
+    file: ./secrets/openrouter_key.txt
 ```
 
 ## Auto-Start on System Boot

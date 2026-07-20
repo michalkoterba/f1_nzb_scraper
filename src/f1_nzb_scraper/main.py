@@ -11,7 +11,7 @@ from typing import List
 from .config import Config
 from .models import RSSItem, SonarrEpisode
 from .scrapers.rss_parser import parse_rss_feed, filter_formula1_items
-from .matchers.deepseek_matcher import DeepSeekMatcher
+from .matchers.llm_matcher import LLMMatcher
 from .services.sonarr import SonarrService
 from .services.nzbget import NZBGetService
 from .services.storage import StorageService
@@ -35,7 +35,7 @@ def process_single_item(
     item: RSSItem,
     storage: StorageService,
     sonarr: SonarrService,
-    matcher: DeepSeekMatcher,
+    matcher: LLMMatcher,
     nzbget: NZBGetService
 ) -> bool:
     """
@@ -45,7 +45,7 @@ def process_single_item(
         item: RSS item to process
         storage: Storage service instance
         sonarr: Sonarr service instance
-        matcher: DeepSeek matcher instance
+        matcher: LLM matcher instance
         nzbget: NZBGet service instance
 
     Returns:
@@ -78,8 +78,8 @@ def process_single_item(
         })
         return False
 
-    # Match episode using DeepSeek
-    logger.info(f"Matching episode with DeepSeek: {item.title}")
+    # Match episode using LLM
+    logger.info(f"Matching episode with LLM: {item.title}")
     match_result = matcher.match_episode(item.title, missing_episodes)
 
     if not match_result.is_valid:
@@ -137,7 +137,7 @@ def scrape_and_process() -> None:
         # Initialize services
         storage = StorageService()
         sonarr = SonarrService()
-        matcher = DeepSeekMatcher()
+        matcher = LLMMatcher()
         nzbget = NZBGetService()
 
         # Parse RSS feed

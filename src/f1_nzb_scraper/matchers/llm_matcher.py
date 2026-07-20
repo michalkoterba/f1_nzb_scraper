@@ -1,6 +1,6 @@
 """
-DeepSeek AI-based episode matcher.
-Uses LLM to intelligently match filenames to episode metadata.
+LLM-based episode matcher.
+Uses OpenRouter API to intelligently match filenames to episode metadata.
 """
 import json
 import time
@@ -14,30 +14,30 @@ from ..config import Config
 logger = get_logger()
 
 
-class DeepSeekMatcher:
-    """Episode matcher using DeepSeek LLM API."""
+class LLMMatcher:
+    """Episode matcher using LLM API via OpenRouter."""
 
     def __init__(self, api_key: str = None, base_url: str = None, model: str = None):
         """
-        Initialize DeepSeek matcher.
+        Initialize LLM matcher.
 
         Args:
-            api_key: DeepSeek API key (uses Config if not provided)
-            base_url: DeepSeek API base URL (uses Config if not provided)
+            api_key: OpenRouter API key (uses Config if not provided)
+            base_url: OpenRouter API base URL (uses Config if not provided)
             model: Model name (uses Config if not provided)
         """
-        self.api_key = api_key or Config.DEEPSEEK_API_KEY
-        self.base_url = base_url or Config.DEEPSEEK_BASE_URL
-        self.model = model or Config.DEEPSEEK_MODEL
+        self.api_key = api_key or Config.OPENROUTER_API_KEY
+        self.base_url = base_url or Config.OPENROUTER_BASE_URL
+        self.model = model or Config.OPENROUTER_MODEL
 
         if not self.api_key:
-            raise ValueError("DeepSeek API key is required")
+            raise ValueError("OpenRouter API key is required")
 
         self.client = OpenAI(
             api_key=self.api_key,
             base_url=self.base_url
         )
-        logger.info("DeepSeek matcher initialized")
+        logger.info("LLM matcher initialized")
 
     def match_episode(
         self,
@@ -46,7 +46,7 @@ class DeepSeekMatcher:
         max_retries: int = None
     ) -> EpisodeMatch:
         """
-        Match a filename to an episode using DeepSeek AI.
+        Match a filename to an episode using LLM.
 
         Args:
             filename: The filename to match
@@ -72,29 +72,43 @@ class DeepSeekMatcher:
         ]
 
         # Build detailed prompt for accurate matching
-        prompt = f"""
-You are an expert at matching TV episode filenames to episode metadata.
-Match the filename to the most appropriate episode with high accuracy.
+        prompt = f"""You are an expert at matching F1 TV release filenames to Sonarr episode metadata.
 
-CRITICAL MATCHING RULES:
-- Match exact event types (Qualifying, Race, Sprint Race, Practice, etc.)
-- Do NOT match pre-race/post-race content with race events
-- Do NOT match "Ted's Notebook" or similar analysis shows with the actual events
-- Consider the complete event name and type
-- Pay attention to subtle differences like "Sprint Qualifying" vs "Qualifying"
+F1 SESSION TYPES (match exactly):
+- "Race" or "Grand Prix" or "GP" → Race episode
+- "Qualifying" or "Quali" → Qualifying session (NOT Race!)
+- "Sprint Qualifying" or "Sprint Quali" → Sprint Qualifying (NOT regular Qualifying!)
+- "Sprint Race" or "Sprint" → Sprint Race
+- "Practice 1" or "FP1" → Practice 1
+- "Practice 2" or "FP2" → Practice 2
+- "Practice 3" or "FP3" → Practice 3
+
+CRITICAL RULES:
+1. Extract the SESSION TYPE from the filename first
+2. Match ONLY to episodes with the SAME session type in parentheses
+3. "Qualifying" ≠ "Race" — these are different episodes!
+4. "Sprint Qualifying" ≠ "Qualifying" — different sessions!
+
+EXAMPLES:
+Filename: "Formula1.2025.R01.Bahrain.Race.1080p"
+→ Match to episode titled "Bahrain (Race)"
+
+Filename: "Formula1.2025.R01.Bahrain.Qualifying.1080p"
+→ Match to episode titled "Bahrain (Qualifying)"
+
+Filename: "Formula1.2025.R05.Great.Britain.Sprint.Race.1080p"
+→ Match to episode titled "Great Britain (Sprint Race)"
+
+Filename: "Formula1.2025.R05.Great.Britain.Sprint.Qualifying.1080p"
+→ Match to episode titled "Great Britain (Sprint Qualifying)"
 
 Available episodes:
 {json.dumps(episodes_data, indent=2)}
 
 Filename to match: "{filename}"
 
-Analyze the filename and determine if it matches any episode. Consider:
-1. Event type (Race, Qualifying, Sprint, Practice, etc.)
-2. Grand Prix name and location
-3. Session type specificity
-
 Respond ONLY with JSON in this exact format:
-{{"season_number": season_number, "episode_number": episode_number}} OR {{"season_number": false, "episode_number": false}}
+{{"season_number": N, "episode_number": N}} OR {{"season_number": false, "episode_number": false}}
 
 If no confident match, return {{"season_number": false, "episode_number": false}}.
 """
@@ -117,12 +131,12 @@ If no confident match, return {{"season_number": false, "episode_number": false}
                             "content": prompt
                         }
                     ],
-                    temperature=0.1,  # Low temperature for consistent results
+                    temperature=0.1,
                     response_format={"type": "json_object"}
                 )
 
                 result = response.choices[0].message.content.strip()
-                logger.debug(f"DeepSeek response: {result}")
+                logger.debug(f"LLM response: {result}")
 
                 # Parse the response
                 match_data = json.loads(result)
@@ -149,7 +163,7 @@ If no confident match, return {{"season_number": false, "episode_number": false}
                     )
 
                 # Unexpected response format
-                logger.warning(f"Unexpected response format from DeepSeek: {match_data}")
+                logger.warning(f"Unexpected response format from LLM: {match_data}")
                 return EpisodeMatch(
                     season_number=None,
                     episode_number=None,
@@ -157,7 +171,7 @@ If no confident match, return {{"season_number": false, "episode_number": false}
                 )
 
             except json.JSONDecodeError as e:
-                logger.warning(f"Failed to parse DeepSeek response: {e}")
+                logger.warning(f"Failed to parse LLM response: {e}")
                 return EpisodeMatch(
                     season_number=None,
                     episode_number=None,
@@ -165,11 +179,11 @@ If no confident match, return {{"season_number": false, "episode_number": false}
                 )
 
             except Exception as e:
-                logger.warning(f"Error calling DeepSeek API (attempt {attempt + 1}/{max_retries}): {e}")
+                logger.warning(f"Error calling LLM API (attempt {attempt + 1}/{max_retries}): {e}")
                 if attempt < max_retries - 1:
                     logger.info(f"Retrying in {retry_delay} seconds...")
                     time.sleep(retry_delay)
-                    retry_delay *= 2  # Exponential backoff
+                    retry_delay *= 2
                 else:
                     logger.error(f"Failed to match episode after {max_retries} attempts")
                     return EpisodeMatch(
@@ -186,13 +200,13 @@ If no confident match, return {{"season_number": false, "episode_number": false}
         )
 
 
-def match_episode_with_deepseek(
+def match_episode_with_llm(
     filename: str,
     episodes: List[SonarrEpisode],
     api_key: str = None
 ) -> EpisodeMatch:
     """
-    Convenience function to match episode using DeepSeek.
+    Convenience function to match episode using LLM.
 
     Args:
         filename: Filename to match
@@ -202,5 +216,5 @@ def match_episode_with_deepseek(
     Returns:
         EpisodeMatch object
     """
-    matcher = DeepSeekMatcher(api_key=api_key)
+    matcher = LLMMatcher(api_key=api_key)
     return matcher.match_episode(filename, episodes)

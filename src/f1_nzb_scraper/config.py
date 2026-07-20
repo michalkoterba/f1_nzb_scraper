@@ -12,10 +12,10 @@ load_dotenv()
 class Config:
     """Application configuration loaded from environment variables."""
 
-    # DeepSeek API Configuration
-    DEEPSEEK_API_KEY = os.getenv('DEEPSEEK_API_KEY')
-    DEEPSEEK_BASE_URL = os.getenv('DEEPSEEK_BASE_URL', 'https://api.deepseek.com')
-    DEEPSEEK_MODEL = os.getenv('DEEPSEEK_MODEL', 'deepseek-chat')
+    # OpenRouter API Configuration
+    OPENROUTER_API_KEY = os.getenv('OPENROUTER_API_KEY')
+    OPENROUTER_BASE_URL = os.getenv('OPENROUTER_BASE_URL', 'https://openrouter.ai/api/v1')
+    OPENROUTER_MODEL = os.getenv('OPENROUTER_MODEL', 'deepseek/deepseek-v4-flash')
 
     # Sonarr Configuration
     SONARR_URL = os.getenv('SONARR_URL')
@@ -51,7 +51,7 @@ class Config:
     def validate(cls):
         """Validate that all required configuration is present."""
         required_vars = [
-            ('DEEPSEEK_API_KEY', cls.DEEPSEEK_API_KEY),
+            ('OPENROUTER_API_KEY', cls.OPENROUTER_API_KEY),
             ('SONARR_URL', cls.SONARR_URL),
             ('SONARR_API_KEY', cls.SONARR_API_KEY),
             ('RSS_URL', cls.RSS_URL),

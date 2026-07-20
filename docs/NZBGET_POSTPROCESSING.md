@@ -249,7 +249,7 @@ To use the same script for multiple series:
 
 The scraper (`src/f1_nzb_scraper/main.py`) automatically:
 
-1. Matches episodes using AI (DeepSeek)
+1. Matches episodes using AI (OpenRouter)
 2. Uploads NZB to NZBGet with Formula1 category
 3. Passes post-processing parameters (series_id, season, episode)
 4. NZBGet downloads, unpacks, and runs post-processor

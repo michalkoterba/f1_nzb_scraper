@@ -41,8 +41,8 @@ You must have the following services already set up and accessible:
    - Active account with API access
    - API token for RSS feeds
 
-4. **DeepSeek API**: AI service
-   - API key with available credits
+4. **OpenRouter API**: AI service
+    - API key with available credits
 
 ### Development Tools (for manual installation)
 
@@ -52,13 +52,13 @@ You must have the following services already set up and accessible:
 
 ## Getting API Keys
 
-### 1. DeepSeek API Key
+### 1. OpenRouter API Key
 
-1. Visit [DeepSeek Platform](https://platform.deepseek.com/)
+1. Visit [OpenRouter Platform](https://openrouter.ai/)
 2. Create an account or sign in
 3. Navigate to API Keys section
 4. Create a new API key
-5. Copy the key (format: `sk-...`)
+5. Copy the key (format: `sk-or-...`)
 6. Add credits to your account if needed
 
 ### 2. Sonarr API Key
@@ -175,8 +175,8 @@ notepad .env
 Fill in these required fields:
 
 ```env
-# DeepSeek API
-DEEPSEEK_API_KEY=sk-your-actual-api-key-here
+# OpenRouter API
+OPENROUTER_API_KEY=sk-or-your-actual-api-key-here
 
 # Sonarr
 SONARR_URL=http://192.168.1.100:8989
@@ -347,7 +347,7 @@ print(f'NZBGet version: {version}')
 
 **Solution**: Ensure all required variables are set in `.env` file
 ```bash
-grep -E "^(DEEPSEEK_API_KEY|SONARR_URL|SONARR_API_KEY|RSS_URL)=" .env
+grep -E "^(OPENROUTER_API_KEY|SONARR_URL|SONARR_API_KEY|RSS_URL)=" .env
 ```
 
 ### Connection Errors
